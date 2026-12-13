@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JLPT N2 模擬試験（公式構成）</title>
+<style>
+  :root{
+    --bg:#1b1d2a; --panel:#242740; --card:#2a2d4a; --text:#e6e8f0; --muted:#9aa0c0;
+    --accent:#7aa2f7; --accent2:#bb9af7; --line:#3a3f63;
+    --ok:#4caf72; --okbg:#1f3b2c; --okbd:#3a6b4d;
+    --ng:#e5606b; --ngbg:#3a2329; --ngbd:#7a3a44;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Hiragino Sans","Yu Gothic","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+  header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#2a2d4a,#312b4d);
+    padding:14px 20px;border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(0,0,0,.35)}
+  header h1{margin:0;font-size:19px;letter-spacing:.5px}
+  header .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .scorebar{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:13px}
+  .scorebar .pill{background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:20px}
+  .scorebar .pill b{color:var(--accent)}
+  .scorebar button{background:var(--accent);color:#10122a;border:none;padding:6px 16px;border-radius:20px;
+    font-weight:700;cursor:pointer}
+  .scorebar button:hover{filter:brightness(1.1)}
+  nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+  nav button{background:var(--card);color:var(--text);border:1px solid var(--line);padding:6px 12px;
+    border-radius:8px;cursor:pointer;font-size:12.5px}
+  nav button:hover{border-color:var(--accent);color:var(--accent)}
+  main{max-width:860px;margin:0 auto;padding:22px 18px 80px}
+  .section-h{margin:30px 0 8px;padding:10px 14px;background:linear-gradient(90deg,#312b4d,#2a2d4a);
+    border-left:4px solid var(--accent2);border-radius:6px}
+  .section-h h2{margin:0;font-size:16px}
+  .section-h p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+  .group-h{margin:18px 0 6px;font-size:14px;color:var(--accent);font-weight:700}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;margin:12px 0}
+  .qcard .qno{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .qcard .stem{font-size:15.5px;margin:4px 0 10px;white-space:pre-wrap}
+  .qcard .stem .u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;
+    font-weight:700;color:#ffd479}
+  .qcard .passage{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+    font-size:14.5px;margin:6px 0 12px;white-space:pre-wrap;line-height:1.85}
+  .qcard .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  @media(max-width:560px){.qcard .opts{grid-template-columns:1fr}}
+  .qcard button.opt{background:var(--panel);color:var(--text);border:1px solid var(--line);
+    padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14.5px;text-align:left;transition:.15s}
+  .qcard button.opt:hover{border-color:var(--accent)}
+  .qcard button.opt.correct{background:var(--okbg);border-color:var(--okbd);color:#bff0cf}
+  .qcard button.opt.wrong{background:var(--ngbg);border-color:var(--ngbd);color:#ffc9cf;text-decoration:line-through}
+  .qcard .gap{display:inline-block;min-width:24px;border-bottom:2px dashed #9bb4e0;text-align:center;
+    margin:0 3px;color:var(--accent);font-weight:700}
+  .insertword{font-size:13.5px;color:var(--muted);margin:8px 0 2px}
+  .insertword b{color:#ffd479}
+  .feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:13.5px;display:none;
+    border:1px solid var(--line);background:var(--panel)}
+  .feedback.ok{display:block;border-color:var(--okbd)}
+  .feedback.ng{display:block;border-color:var(--ngbd)}
+  .feedback .ans{font-weight:700}
+  .feedback.ok .ans{color:#bff0cf}
+  .feedback.ng .ans{color:#ffc9cf}
+  .feedback .ex{color:var(--muted);margin-top:4px;display:block}
+  .lp{margin:8px 0 4px;display:flex;gap:8px}
+  .lp button{background:var(--accent2);color:#1a1430;border:none;padding:6px 14px;border-radius:8px;
+    cursor:pointer;font-weight:700;font-size:13px}
+  .lp button.script{background:var(--card);color:var(--text);border:1px solid var(--line)}
+  .scriptbox{display:none;margin:8px 0;padding:10px 12px;background:var(--panel);border:1px dashed var(--line);
+    border-radius:8px;font-size:13.5px;white-space:pre-wrap}
+  .scriptbox.show{display:block}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>JLPT N2 模擬試験</h1>
+  <div class="sub">公式構成（言語知識・読解・聴解）｜ クリックで採点・解説付き ｜ 聴解はブラウザ音声で読み上げ</div>
+  <div class="scorebar">
+    <span class="pill">経過 <b id="timer">00:00</b></span>
+    <button id="timerBtn" onclick="toggleTimer()">一時停止</button>
+    <span class="pill">回答 <b id="done">0</b> / <span id="total">0</span></span>
+    <span class="pill">正解 <b id="correct">0</b></span>
+    <span class="pill">正答率 <b id="rate">0%</b></span>
+    <button onclick="resetAll()">リセット</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>naginavi が作成 ｜ 模擬問題は学習用です。公式問題集と併用してください。</footer>
+
+<script>
+/* グループデータ：公式構成に準拠 */
+const GROUPS = [
+      {
+            "section": "第1回　言語知識（文字・語彙）",
+            "desc": "漢字の読み・書き、文脈規定、言い換え、用法。",
+            "groups": [
+                  {
+                        "no": "問題1",
+                        "title": "漢字の読み方",
+                        "ds": "次の文の____の言葉に漢字をつけたとき、最もよいものを1・2・3・4から一つ選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "彼の態度は非常に冷淡だ。",
+                                    "target": "冷淡",
+                                    "choices": [
+                                          "れいとう",
+                                          "れいだん",
+                                          "れいたん",
+                                          "れいどう"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「冷淡（れいたん）」＝人あたりが冷たく情が薄い。読みは「れいたん」。"
+                              },
+                              {
+                                    "stem": "計画を遂行するのは難しい。",
+                                    "target": "遂行",
+                                    "choices": [
+                                          "ついこう",
+                                          "すいぎょう",
+                                          "すいこう",
+                                          "ついぎょう"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「遂行（すいこう）」＝途中で止めずに最後までやり遂げる。"
+                              },
+                              {
+                                    "stem": "被害は深刻である。",
+                                    "target": "深刻",
+                                    "choices": [
+                                          "ふかこく",
+                                          "しんこく",
+                                          "ふかさく",
+                                          "しんさく"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「深刻（しんこく）」＝問題が重く容易に解決できないさま。"
+                              },
+                              {
+                                    "stem": "彼は優秀な人材だ。",
+                                    "target": "優秀",
+                                    "choices": [
+                                          "いうしゅ",
+                                          "ゆうしゅ",
+                                          "いうしゅう",
+                                          "ゆうしゅう"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「優秀（ゆうしゅう）」＝能力や成績がすぐれている。"
+                              },
+                              {
+                                    "stem": "景気が徐々に回復した。",
+                                    "target": "回復",
+                                    "choices": [
+                                          "まわふく",
+                                          "かいふく",
+                                          "かいほく",
+                                          "まわほく"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「回復（かいふく）」＝元の良い状態に戻る。経済が良くなる意。"
+                              },
+                              {
+                                    "stem": "必要な資格を取得した。",
+                                    "target": "取得",
+                                    "choices": [
+                                          "しとく",
+                                          "しゅとく",
+                                          "しゅうとく",
+                                          "しゅうどく"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「取得（しゅとく）」＝資格や物を手に入れる。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題2",
+                        "title": "漢字の書き方",
+                        "ds": "次の文の____の言葉を漢字で書くとき、最もよいものを1・2・3・4から一つ選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "けんこうに気をつける。",
+                                    "target": "けんこう",
+                                    "choices": [
+                                          "健康",
+                                          "健幸",
+                                          "険康",
+                                          "検康"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「健康（けんこう）」＝病気がなく元気なこと。形近の「健幸・険康・検康」は当て字。"
+                              },
+                              {
+                                    "stem": "状況はふくざつだ。",
+                                    "target": "ふくざつ",
+                                    "choices": [
+                                          "復雑",
+                                          "複雑",
+                                          "副雑",
+                                          "福雑"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「複雑（ふくざつ）」＝入り組んでいて分かりにくい。「復」は「回復」の字。"
+                              },
+                              {
+                                    "stem": "将来のきぼうを語る。",
+                                    "target": "きぼう",
+                                    "choices": [
+                                          "期望",
+                                          "旗望",
+                                          "希望",
+                                          "機望"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「希望（きぼう）」＝将来実現したいと願うこと。他は当て字。"
+                              },
+                              {
+                                    "stem": "早くしゅうかんにする。",
+                                    "target": "しゅうかん",
+                                    "choices": [
+                                          "週間",
+                                          "終刊",
+                                          "集換",
+                                          "習慣"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「習慣（しゅうかん）」＝繰り返して身についてきた行動。「週間」は読みが同じ別語。"
+                              },
+                              {
+                                    "stem": "ていねいに扱う。",
+                                    "target": "ていねい",
+                                    "choices": [
+                                          "定寧",
+                                          "低能",
+                                          "丁寧",
+                                          "抵能"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「丁寧（ていねい）」＝丁重で礼儀正しいさま。他は当て字。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題3",
+                        "title": "文脈規定",
+                        "ds": "次の文の____に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "この店の料理は（　　）が高い。",
+                                    "choices": [
+                                          "水量",
+                                          "水準",
+                                          "水筒",
+                                          "水平"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「水準（すいじゅん）」＝基準となる程度・レベル。料理のレベルが高い意。"
+                              },
+                              {
+                                    "stem": "会議の（　　）を決める。",
+                                    "choices": [
+                                          "日誌",
+                                          "日程",
+                                          "日時",
+                                          "日次"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「日時（にじ）」＝日付と時刻。会議の日程を決める。"
+                              },
+                              {
+                                    "stem": "結果を（　　）する。",
+                                    "choices": [
+                                          "文書",
+                                          "分別",
+                                          "糾明",
+                                          "分析"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「分析（ぶんせき）」＝要素に分けて調べること。"
+                              },
+                              {
+                                    "stem": "彼の話は（　　）が悪い。",
+                                    "choices": [
+                                          "容姿",
+                                          "葉書",
+                                          "用途",
+                                          "要領"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「要領（ようりょう）」＝物事を処理する手法。要領が悪い＝やり方が下手。"
+                              },
+                              {
+                                    "stem": "書類を（　　）する。",
+                                    "choices": [
+                                          "締結",
+                                          "提出",
+                                          "提唱",
+                                          "締出"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「提出（ていしゅつ）」＝上司や窓口に差し出すこと。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題4",
+                        "title": "言い換え",
+                        "ds": "次の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "すぐに",
+                                    "choices": [
+                                          "直ちに",
+                                          "次第に",
+                                          "絶対に",
+                                          "徐々に"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「すぐに／直ちに」＝間を置かずに。他は「ゆっくり（徐々に・次第に）」「必ず（絶対に）」。"
+                              },
+                              {
+                                    "stem": "たくさん",
+                                    "choices": [
+                                          "多分",
+                                          "多忙",
+                                          "多数",
+                                          "多少"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「たくさん／多数」＝数が多い。他は「いくらか（多少）」「おそらく（多分）」「忙しい（多忙）」。"
+                              },
+                              {
+                                    "stem": "ほとんど",
+                                    "choices": [
+                                          "一部",
+                                          "完全",
+                                          "殆ど",
+                                          "全部"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「ほとんど／殆ど」＝大部分がそうである。他と意味が異なる。"
+                              },
+                              {
+                                    "stem": "きちんと",
+                                    "choices": [
+                                          "暫く",
+                                          "正確に",
+                                          "大雑把に",
+                                          "適当に"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「きちんと／正確に」＝丁寧で正しいさま。他は逆の意味。"
+                              },
+                              {
+                                    "stem": "あまり",
+                                    "choices": [
+                                          "達者に",
+                                          "非常に",
+                                          "極めて",
+                                          "余り"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「あまり／余り」＝程度が高すぎて（否定と呼応）。他は皆プラス強調。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題5",
+                        "title": "用法",
+                        "ds": "次の言葉の使い方として最もよいものを、1・2・3・4から一つ選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "影響",
+                                    "choices": [
+                                          "影響に出かける。",
+                                          "彼の言葉は私に影響を与えた。",
+                                          "影響な服を買う。",
+                                          "天気が影響している。"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「影響」は「〜に影響を与える／受ける」の形が自然。1は「影響している」単独では不自然。"
+                              },
+                              {
+                                    "stem": "結局",
+                                    "choices": [
+                                          "結局にする。",
+                                          "結局を食べた。",
+                                          "結局な人だ。",
+                                          "結局、彼は来なかった。"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「結局」は文の冒頭などで「最終的に」の意で使う。他は助詞・活用が不自然。"
+                              },
+                              {
+                                    "stem": "普段",
+                                    "choices": [
+                                          "普段に行く。",
+                                          "普段な服を着る。",
+                                          "普段を買う。",
+                                          "普段は7時に起きる。"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「普段」は「普段は〜」で日常の状態を表す。他は不自然。"
+                              },
+                              {
+                                    "stem": "そろそろ",
+                                    "choices": [
+                                          "そろそろな人。",
+                                          "そろそろな時間。",
+                                          "そろそろ出かけよう。",
+                                          "そろそろを待つ。"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「そろそろ」は「そろそろ〜しよう」で近く行動する意。他は不自然。"
+                              },
+                              {
+                                    "stem": "なかなか",
+                                    "choices": [
+                                          "なかなかに行く。",
+                                          "なかなかをする。",
+                                          "なかなかな人。",
+                                          "なかなか上手だ。"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「なかなか」は評価・否定と共に「予想以上に／容易に〜ない」の意。他は不自然。"
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "section": "第2回　言語知識（文法）",
+            "desc": "文法選択・文の組立・文章文法。N2 頻出の近義辨析を含む。",
+            "groups": [
+                  {
+                        "no": "問題6",
+                        "title": "文の文法（文法選択）",
+                        "ds": "次の文の（　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "この問題は難しすぎて、子供には（　　）。",
+                                    "choices": [
+                                          "解けっこない",
+                                          "解けてならない",
+                                          "解けかねない",
+                                          "解けそうもない"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「〜っこない」＝口語で「絶対に〜しない」の強い否定。「解けっこない」＝絶対に解けない。類義の「かねない」は悪い可能性を表すので方向が違う。"
+                              },
+                              {
+                                    "stem": "彼は約束の時間に（　　）、謝りもしなかった。",
+                                    "choices": [
+                                          "遅れたきり",
+                                          "遅れたものの",
+                                          "遅れたどころか",
+                                          "遅れたあげく"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「〜あげく」＝長引く悪い状態の末にさらに悪い結果。「遅れた上に謝らない」という末。×「ものの」は単純逆接で文意に合わない。"
+                              },
+                              {
+                                    "stem": "新人の（　　）、彼はすでに独りで仕事をこなしている。",
+                                    "choices": [
+                                          "おかげで",
+                                          "くせに",
+                                          "わりに",
+                                          "せいで"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「〜わりに」＝予想に反する对比。「新人なのに（わりに）独りでこなす」＝意外。×「くせに」は話し手の非難を含むので不自然。"
+                              },
+                              {
+                                    "stem": "無理をすれば、体を（　　）。",
+                                    "choices": [
+                                          "壊してばかりだ",
+                                          "壊しかねない",
+                                          "壊すほどだ",
+                                          "壊しきれない"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「〜かねない」＝悪いことが起きる恐れがある。「壊しかねない」＝壊れる恐れ。×「きらいがある」は「〜という悪い傾向」で一過性の危惧には使いにくい。"
+                              },
+                              {
+                                    "stem": "雨天（　　）、試合は決行される。",
+                                    "choices": [
+                                          "にもかかわらず",
+                                          "にかかわらず",
+                                          "を問わず",
+                                          "にしたがって"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「〜にかかわらず」＝〜に関係なく。「雨天にかかわらず」＝雨が降っても実施。×「にもかかわらず」は逆接（雨なのに…）。"
+                              },
+                              {
+                                    "stem": "彼は自分のミスを認め（　　）、責任を他人に押し付けた。",
+                                    "choices": [
+                                          "ようとして",
+                                          "どころか",
+                                          "ながら",
+                                          "がてら"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「動詞ます形＋ながら」＝予想に反する逆接。「認めないのに責任を押し付けた」。×「がてら」は「ついでに」の意。"
+                              },
+                              {
+                                    "stem": "留学する（　　）、語学力をつけて帰国したい。",
+                                    "choices": [
+                                          "にあたって",
+                                          "に対して",
+                                          "にしたがって",
+                                          "にとって"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「〜にあたって」＝その行為をする機会・際に。「留学する際に」。×「にしたがって」は一方の変化に伴う変化。"
+                              },
+                              {
+                                    "stem": "この薬は効く（　　）、副作用も強い。",
+                                    "choices": [
+                                          "以来",
+                                          "ついでに",
+                                          "一方で",
+                                          "上で"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「〜一方で」＝同時に別の側面もある。「効くが、一方で副作用も」。×「上で」は「〜してから」。"
+                              },
+                              {
+                                    "stem": "彼が来る（　　）、準備が間に合わなかった。",
+                                    "choices": [
+                                          "ばかりか",
+                                          "ものを",
+                                          "ものの",
+                                          "どころか"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「〜ものを」＝「〜すればよかったのに（残念）」の逆接。「来てくれればよかったのに間に合わなかった」。×「ものの」は単純逆接で残念のニュアンスが弱い。"
+                              },
+                              {
+                                    "stem": "年を取ると、記憶力が落ちる（　　）。",
+                                    "choices": [
+                                          "おそれがある",
+                                          "きらいがある",
+                                          "かねない",
+                                          "しまつだ"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「〜きらいがある」＝〜という悪い傾向がある。「記憶力が落ちる傾向」。×「おそれがある」は客観的「恐れ」で個人の性質の傾向には「きらいがある」が適切。"
+                              },
+                              {
+                                    "stem": "説明を聞いた（　　）、まだよく分からない。",
+                                    "choices": [
+                                          "ものの",
+                                          "だけに",
+                                          "どころか",
+                                          "ばかりに"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「〜ものの」＝軽い逆接。「聞いたが、まだ分からない」。×「ばかりに」は「〜が原因で（後悔）」。"
+                              },
+                              {
+                                    "stem": "彼は失敗する（　　）、新しい方法を試している。",
+                                    "choices": [
+                                          "たびに",
+                                          "ごとに",
+                                          "おきに",
+                                          "につけ"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「〜たびに」＝その都度繰り返し。「失敗するごとに試す」。×「おきに」は等間隔（一日おきに）。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題7",
+                        "title": "文の文法（文の組立）",
+                        "ds": "次の文を読み、欠けている言葉を入れる場所として最もよいものを、1・2・3・4から一つ選びなさい。",
+                        "items": [
+                              {
+                                    "type": "insert",
+                                    "stem": [
+                                          "彼は",
+                                          "貯金が",
+                                          "ある",
+                                          "借金を",
+                                          "抱えている。"
+                                    ],
+                                    "word": "ばかりか",
+                                    "choices": [
+                                          "①",
+                                          "②",
+                                          "③",
+                                          "④"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「ばかりか」は前の事に加えてさらにをつなぐ（累加・強調）。「貯金がある【ばかりか】、借金を～」の②。= 不仅有存款，反而背债。"
+                              },
+                              {
+                                    "type": "insert",
+                                    "stem": [
+                                          "彼は",
+                                          "漢字が",
+                                          "読める",
+                                          "ひらがなも",
+                                          "書けない。"
+                                    ],
+                                    "word": "どころか",
+                                    "choices": [
+                                          "①",
+                                          "②",
+                                          "③",
+                                          "④"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「どころか」は前提を否定しさらに逆を強調。「漢字が読める【どころか】、ひらがなも書けない」の③。= 别说汉字，连假名都不会。"
+                              },
+                              {
+                                    "type": "insert",
+                                    "stem": [
+                                          "空は",
+                                          "晴れた",
+                                          "急に",
+                                          "雨が",
+                                          "降ってきた。"
+                                    ],
+                                    "word": "と思いきや",
+                                    "choices": [
+                                          "①",
+                                          "②",
+                                          "③",
+                                          "④"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「〜と思いきや」は「〜と思ったが、実際は逆」。“以为晴天【と思いきや】、却突然下雨”の②。"
+                              },
+                              {
+                                    "type": "insert",
+                                    "stem": [
+                                          "彼は",
+                                          "日本語が",
+                                          "話せる",
+                                          "英語も",
+                                          "話せる。"
+                                    ],
+                                    "word": "のみならず",
+                                    "choices": [
+                                          "①",
+                                          "②",
+                                          "③",
+                                          "④"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「のみならず」は「〜だけでなく」。「日本語が話せる【のみならず】、英語も～」の③。= 不仅日语，英语也会。"
+                              },
+                              {
+                                    "type": "insert",
+                                    "stem": [
+                                          "うちの子",
+                                          "勉強は",
+                                          "遊ぶことしか",
+                                          "全く",
+                                          "考えない。"
+                                    ],
+                                    "word": "ときたら",
+                                    "choices": [
+                                          "①",
+                                          "②",
+                                          "③",
+                                          "④"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「〜ときたら」は話題を持ち出し（不満・愚痴）。「勉強は【ときたら】、遊ぶことしか考えない」の②。= 提起学习，光想着玩。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題8",
+                        "title": "文章の文法",
+                        "ds": "次の文章を読み、（　①～④　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。",
+                        "sharedPassage": "最近、働き方（　①　）変化が見られる。昔は終身雇用が当たり前（　②　）、今は自分でキャリアを考える人が増えた。しかし、自由（　③　）責任も伴う。将来（　④　）、準備が必要だ。",
+                        "items": [
+                              {
+                                    "q": "（　①　）に入る最もよいものはどれか。",
+                                    "choices": [
+                                          "が",
+                                          "を",
+                                          "に",
+                                          "と"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "「働き方に変化が見られる」＝変化の生じる対象を示す「に」が正しい。"
+                              },
+                              {
+                                    "q": "（　②　）に入る最もよいものはどれか。",
+                                    "choices": [
+                                          "である",
+                                          "でいる",
+                                          "であろう",
+                                          "だった"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「昔は〜が当たり前だった」＝過去の状態を述べるから「だった」。"
+                              },
+                              {
+                                    "q": "（　③　）に入る最もよいものはどれか。",
+                                    "choices": [
+                                          "であれば",
+                                          "という",
+                                          "なれど",
+                                          "でいても"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「自由であれば責任も伴う」＝条件を表す「であれば（なれば）」が正しい。"
+                              },
+                              {
+                                    "q": "（　④　）に入る最もよいものはどれか。",
+                                    "choices": [
+                                          "に反して",
+                                          "に向けて",
+                                          "に伴って",
+                                          "に比べて"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「将来に向けて（準備する）」＝これからの目標に備える意。「に向けて」が正しい。"
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "section": "第3回　読解",
+            "desc": "短文5題・中文4題・比較文1題・長文1題・情報検索1題。",
+            "groups": [
+                  {
+                        "no": "問題9",
+                        "title": "内容理解（短文）",
+                        "ds": "200字程度の文章を読み、内容を理解した上で、設問に答えなさい。（全5問）",
+                        "groups": [
+                              {
+                                    "no": "問1",
+                                    "title": "短文 その1",
+                                    "sharedPassage": "私は以前、暇なときにしか勉強しない人間だった。その日の気分で教科書を開いたり閉じたりしていた。しかし、試験が近づくと残された時間の少なさに焦り、深夜まで詰め込んでも頭に入らず、非効率なまま本番を迎えていた。そこで、毎日決まった時間を勉強にあてるルールを作った。最初はその時間になっても集中できず、辛い日も多かった。けれど一か月続けるうちに、時間が来ると自然に机に向かうようになり、今ではすっかり習慣になった。余計な不安を抱えず、安心して一日を過ごせるようになったのが一番の変化だ。",
+                                    "items": [
+                                          {
+                                                "q": "筆者が言いたいことは何か。",
+                                                "choices": [
+                                                      "毎日決まった時間を決めて勉強するほうが良い。",
+                                                      "習慣にならなくても安心できる。",
+                                                      "試験が近いほうが効率よく勉強できる。",
+                                                      "暇なときにまとめて勉強するのが一番だ。"
+                                                ],
+                                                "answer": 0,
+                                                "explain": "筆者は「毎日決まった時間を勉強にあてる」ことを習慣にし、安心できるようになったと述べている。= 每天固定时间学习更好。"
+                                          }
+                                    ]
+                              },
+                              {
+                                    "no": "問2",
+                                    "title": "短文 その2",
+                                    "sharedPassage": "会社では、メールの返信は早ければ早いほどよいとは限らない。すぐに返信することが丁寧だと考える人もいるが、内容をよく読まずに返してしまうと、あとで「確認不足だった」と取り返しのつかない手間が増えることもある。特に、日時や金額、担当者名が含まれる連絡ほど、誤った返信の影響は大きい。だからこそ、まずは用件をゆっくり読み、自分に何が求められているかを確かめてから、必要なら上司や同僚に確認して、そのうえで返信するのが良い。急いで返すことより、正しく返すことが相手への本当の配慮になる。",
+                                    "items": [
+                                          {
+                                                "q": "筆者のアドバイスはどれか。",
+                                                "choices": [
+                                                      "確認せずに返信しても問題ない。",
+                                                      "内容を確認してから返信したほうがよい。",
+                                                      "メールはすぐに返信すべきだ。",
+                                                      "返信はしないほうがよい。"
+                                                ],
+                                                "answer": 1,
+                                                "explain": "「用件を読み、必要なら確認してから返信するのが良い」が筆者の主張。= 确认内容后再回复更好。"
+                                          }
+                                    ]
+                              },
+                              {
+                                    "no": "問3",
+                                    "title": "短文 その3",
+                                    "sharedPassage": "使い捨てのプラスチックを減らすために、私たちができることは小さいようでいて、実は大きな意味を持っている。買い物のときにレジ袋をもらわない、容器を洗って再利用する、歯磨き粉のチューブを最後まで絞り切るといった、一つひとつは取るに足りないような行動だ。しかし、それらを毎日続けることで、一年間に出るごみの量は驚くほど変わる。一人ひとりの小さな行動の積み重ねが、気づかないうちに街や海を守り、未来を変えていくのである。何か特別なことをするのではなく、今日できる当たり前のことを当たり前に続けることこそが大切だ。",
+                                    "items": [
+                                          {
+                                                "q": "筆者が強調しているのはどれか。",
+                                                "choices": [
+                                                      "企業がすべきことを個人がやること",
+                                                      "未来は変えられないということ",
+                                                      "個人の小さな行動も大切だということ",
+                                                      "プラスチックを完全になくすべきだということ"
+                                                ],
+                                                "answer": 2,
+                                                "explain": "「小さいようで大きい」「一人ひとりの行動の積み重ねが未来を変える」と強調。= 个人微小行动也很重要。"
+                                          }
+                                    ]
+                              },
+                              {
+                                    "no": "問4",
+                                    "title": "短文 その4",
+                                    "sharedPassage": "失敗を恐れて何もしないより、挑戦して失敗するほうが、ずっと価値がある。失敗から学ぶことは、うまくいった成功体験以上に、自分を強く成長させるからだ。もちろん、失敗すれば誰でも嫌な気分になる。しかし、そこで終わらせず、なぜうまくいかなかったのかを冷静に考えることが大切である。そして、同じ失敗を二度と繰り返さないよう、自分の弱みや盲点を振り返る。そうした経験こそが、次の挑戦の土台になる。安全な場所に止まるのではなく、失敗を恐れずに踏み出した人だけが、本当の力を身につけていくのだ。",
+                                    "items": [
+                                          {
+                                                "q": "筆者が最も言いたいことは何か。",
+                                                "choices": [
+                                                      "成功体験のほうが失敗より大切だ。",
+                                                      "挑戦して失敗しても、そこから学ぶ価値がある。",
+                                                      "同じ失敗を繰り返してもよい。",
+                                                      "失敗しないように何もしてはいけない。"
+                                                ],
+                                                "answer": 1,
+                                                "explain": "「挑戦して失敗するほうが価値がある」「失敗から学ぶ」が核心。= 挑战失败也有学习价值。"
+                                          }
+                                    ]
+                              },
+                              {
+                                    "no": "問5",
+                                    "title": "短文 その5",
+                                    "sharedPassage": "本を速く読む技術は確かに役に立つが、すべての本を同じように速く読む必要はない。特に、小説やエッセイで胸を打たれた箇所は、そこでページを閉じ、立ち止まって考えてみる。なぜ自分はこの文章に動かされたのか、自分ならどう表現しただろうかを、自分の言葉でゆっくりまとめる。そうした「ゆっくり読み」を挟むことで、本の内容がただの情報ではなく、自分の考え方の一部になる。速さは手段であり、目的ではない。本を本当に自分のものにする近道は、速く読むことではなく、大切なところで思いを巡らせることなのだ。",
+                                    "items": [
+                                          {
+                                                "q": "筆者によると、本を自分のものにするにはどうすればよいか。",
+                                                "choices": [
+                                                      "本を読まずにまとめる。",
+                                                      "すべての本を速く読む。",
+                                                      "感動したところで立ち止まり、考えてまとめる。",
+                                                      "技術を使わずに読む。"
+                                                ],
+                                                "answer": 2,
+                                                "explain": "「感動した箇所は立ち止まって考え、自分の言葉でまとめる」が近道だと述べる。= 在感动处停下思考并总结。"
+                                          }
+                                    ]
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題10",
+                        "title": "内容理解（中）",
+                        "ds": "500字程度の文章を読み、設問に答えなさい。（全4問・各2設問）",
+                        "groups": [
+                              {
+                                    "no": "問1",
+                                    "title": "中文 その1（テレワーク）",
+                                    "sharedPassage": "ここ数年、テレワークを導入する企業が増えている。通勤時間が減り、自分のペースで働けるため、生産性が上がったと感じる人も多い。一方で、家では仕事と私生活の境界が曖昧になり、かえって残業が増えたと感じる人もいる。また、同僚との気軽な相談がしにくくなり、孤独感を抱くこともある。さらに、家族がいる場合は子どもの相手や家事と仕事の切り替えに苦労する場面も少なくない。加えて、目の前に人がいない分、自分の働きぶりが正当に評価されにくいと不安に感じる人もいる。効果的に行うには、あらかじめ仕事の時間と場所を明確に決め、オンラインでも意識的にコミュニケーションを取ることが重要だ。会社側も、対面ではなくても情報が共有される仕組みを整える必要がある。例えば、朝の短いミーティングや、進捗を可視化するツールの活用が有効である。何より大切なのは、形態ではなく、一人ひとりが自分の働き方をどう設計するかという意識である。テレワークは単に働く場所を変えるだけではなく、働き方そのものを見直すきっかけになるのである。",
+                                    "items": [
+                                          {
+                                                "q": "テレワークについて、筆者が述べている問題はどれか。",
+                                                "choices": [
+                                                      "同僚との相談が増えすぎること",
+                                                      "通勤時間が長くなること",
+                                                      "生産性が下がること",
+                                                      "仕事と私生活の境界が曖昧になること"
+                                                ],
+                                                "answer": 3,
+                                                "explain": "「家では仕事と私生活の境界が曖昧になり…残業が増えた」と問題を挙げている。= 工作与生活界限变模糊。"
+                                          },
+                                          {
+                                                "q": "効果的に行うために必要なことはどれか。",
+                                                "choices": [
+                                                      "時間と場所を明確に決め、意識的に連絡を取ること",
+                                                      "孤独感を感じないように一人で働くこと",
+                                                      "毎日会社に行くこと",
+                                                      "対面のみで会議をすること"
+                                                ],
+                                                "answer": 0,
+                                                "explain": "「仕事の時間と場所を明確に決め、オンラインでも意識的にコミュニケーションを取ることが重要」とある。= 明确时间地点并主动沟通。"
+                                          }
+                                    ]
+                              },
+                              {
+                                    "no": "問2",
+                                    "title": "中文 その2（AIと教育）",
+                                    "sharedPassage": "AIの進化により、これまで人間が苦労して覚えてきた知識の価値が問われている。検索すれば瞬時に答えが出る時代にあって、事実や用語をたくさん暗記すること自体の意味は薄れつつある。将来、単純な情報検索や定型作業はAIが担うようになるため、人間には、ばらばらの情報を組み合わせて新しい価値を生み出す力や、未知の問題に向き合う力が求められる。そのためには、ただ答えを覚えることよりも、疑問を持ち、自分で考え抜く経験が何より重要になる。さらに、AIの出力を鵜呑みにせず、それが正しいかを批判的に評価する目も必要だ。例えば、AIが提示した答えの根拠を自分で確かめる練習がその一つである。もっとも、基礎的な読み書きや計算の力が不要になるわけではない。そうした力は、AIを使いこなす土台としてむしろいっそう重要になる。教育は、知識を詰め込む型から、自ら問いを立て、多角的に思考する力を育てる型へと変化すべきだという声が、現場や経済界から強まっている。人間にしかできない「考えること」を大切にする教育こそが、AI時代を生き抜く基礎になるのである。",
+                                    "items": [
+                                          {
+                                                "q": "筆者によると、AI時代に人間に求められる力はどれか。",
+                                                "choices": [
+                                                      "定型作業を素早くこなす力",
+                                                      "検索スピードを競う力",
+                                                      "事実を大量に暗記する力",
+                                                      "情報を組み合わせ新しい価値を生む力"
+                                                ],
+                                                "answer": 3,
+                                                "explain": "「ばらばらの情報を組み合わせて新しい価値を生み出す力」が求められると述べる。= 组合信息创造新价值的能力。"
+                                          },
+                                          {
+                                                "q": "筆者が教育に求める変化はどれか。",
+                                                "choices": [
+                                                      "AIの出力をすべて信じること",
+                                                      "知識を詰め込むこと",
+                                                      "自ら問いを立て、思考する力を育てること",
+                                                      "暗記量をさらに増やすこと"
+                                                ],
+                                                "answer": 2,
+                                                "explain": "「自ら問いを立て、多角的に思考する力を育てる型へと変化すべき」と主張。= 培养自问自思的能力。"
+                                          }
+                                    ]
+                              },
+                              {
+                                    "no": "問3",
+                                    "title": "中文 その3（節約とエコ）",
+                                    "sharedPassage": "エコ活動と節約は似ているが、そもそもの目的が異なる。節約は、家計のお金を無駄に減らさないための行動であり、自分や家族の経済的なゆとりを守ることが目的だ。それに対してエコは、限られた資源や環境を守るための行動で、社会や将来の世代への配慮が目的である。しかし、実際には二つの結果が重なることが多い。例えば、車ではなく電車やバスを使って通勤すれば、ガソリン代などの交通費が安くなるだけでなく、二酸化炭素の排出も減り、大気汚染の緩和にもつながる。また、冷房の設定温度を一度上げ、夏は軽い服装で過ごせば、電気代の節約と同時に省エネにもなる。このように、賢い節約は、自然とエコにつながる場合が少なくない。さらに、地域のリサイクル制度を活用すれば、節約と環境保全を同時に達成しやすくなる。反対に、安さだけを追って使い捨ての品を買い込めば、ごみは増え、環境への負荷も高まる。企業や自治体の取り組みも同様で、無駄を省く工夫がコスト削減と環境負荷の低減を同時に果たす例は少なくない。個人の努力に加え、そうした仕組みを選んで支えることも、節約とエコを結ぶ道である。目的は違っても、日常の選択一つで両立も両害も起こり得るのだ。",
+                                    "items": [
+                                          {
+                                                "q": "節約とエコの違いとして、筆者が述べているのはどれか。",
+                                                "choices": [
+                                                      "節約は経済的ゆとり、エコは環境や将来の世代",
+                                                      "エコのほうがお金がかかる",
+                                                      "節約は環境のため、エコは自分のため",
+                                                      "両者に違いはない"
+                                                ],
+                                                "answer": 0,
+                                                "explain": "「節約は…経済的なゆとりを守る」「エコは…環境を守る」と目的の違いを述べる。= 节约为经济宽裕，环保为环境。"
+                                          },
+                                          {
+                                                "q": "筆者が言いたいことはどれか。",
+                                                "choices": [
+                                                      "賢い節約は自然とエコにつながる",
+                                                      "エコは節約より優れている",
+                                                      "安さを追うほうがよい",
+                                                      "節約とエコは両立しない"
+                                                ],
+                                                "answer": 0,
+                                                "explain": "「賢い節約は、自然とエコにつながる場合が少なくない」と結論づけている。= 聪明的节约自然通向环保。"
+                                          }
+                                    ]
+                              },
+                              {
+                                    "no": "問4",
+                                    "title": "中文 その4（年齢と学習）",
+                                    "sharedPassage": "「もう若くないから、新しいことを覚えるのは無理だ」と考える人がいる。しかし、最新の脳の研究によれば、大人になっても神経細胞は新しいつながりを作り続け、脳は生涯にわたって変化できる性質を持っている。つまり、年を取ったからといって学習能力がゼロになるわけではない。重要なのは、年齢ではなく、継続して適度な刺激を与え続けることである。例えば、週に一度でも趣味や学びの時間を持つことで、脳は活発に保たれ、物忘れや反応の遅さを防ぐ効果が期待できる。さらに、仲間と一緒に学ぶ場を持てば、会話や交流を通じて意欲も高まる。加えて、運動や良質な睡眠、バランスの取れた食事といった生活習慣も、脳の働きを支える大きな柱である。体と心の調子が良いときほど、新しいことを吸収しやすくなる。つまり学びを妨げるのは年齢ではなく、挑戦を止めてしまう心のほうなのだ。失敗を恐れず、小さなことから始めて楽しみながら続けることが、脳の健康を支える。実際に、高齢になってから第二の人生を学びで拓いた人は少なくない。年齢は学ぶことの壁ではない。いつからでも始められるのである。",
+                                    "items": [
+                                          {
+                                                "q": "脳の研究から分かることはどれか。",
+                                                "choices": [
+                                                      "神経細胞は子供のうちしか増えない",
+                                                      "大人になると脳は変化しなくなる",
+                                                      "年齢と学習能力は比例する",
+                                                      "大人でも脳は新しいつながりを作り続ける"
+                                                ],
+                                                "answer": 3,
+                                                "explain": "「大人になっても神経細胞は新しいつながりを作り続け」ると研究結果を紹介。= 成年人脑仍持续建立新连接。"
+                                          },
+                                          {
+                                                "q": "学びを続けるために筆者が勧めるのはどれか。",
+                                                "choices": [
+                                                      "失敗しないよう慎重にすること",
+                                                      "一度に大量に覚えること",
+                                                      "週に一度でも続け、仲間と楽しむこと",
+                                                      "若いうちだけに限ること"
+                                                ],
+                                                "answer": 2,
+                                                "explain": "「週に一度でも…続ける」「仲間と一緒に学ぶ」ことを勧めている。= 每周一次持续并与同伴共学。"
+                                          }
+                                    ]
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題11",
+                        "title": "統合理解（比較文）",
+                        "ds": "二人の意見を読み、全体の内容を整理して設問に答えなさい。（全1問・3設問）",
+                        "sharedPassage": "【Aさんの意見】\n大学では学業が中心であるべきだ。部活動に熱中しすぎると、単位を落とす危険がある。就職活動も控えているので、限られた時間を勉強や将来の準備に使うほうが賢明だ。社会に出てから必要な力は、仕事を通じて十分に身につく。したがって、在学中は本分である研究や学習に専念すべきである。もちろん、友人との交流が全く不要だと言うつもりはないが、優先順位を誤ると卒業すら危うくなる。私の周りでも、サークルに明け暮れて留年した友人がいる。そうした失敗は避けたい。もちろん、私自身も大学時代は勉強漬けだったわけではない。ただ、限られた四年間で何を優先するかと問われれば、将来の基礎となる学びを選ぶ。遊びや交友も卒業後なら十分に楽しめると考えるからだ。\n\n【Bさんの意見】\n部活動こそが大学で得られる大切な経験だ。チームで目標に向かう中で、協力やリーダーシップが身につく。これらは社会に出てからこそ役立つ。学業も大事だが、教室の外での経験の幅を広げる機会を逃すべきではない。就職でも、単なる成績だけでなく、こうした経験で得た人間力が評価される場面が多い。だからこそ、時間をやりくりしてでも部活動に参加すべきだ。実際、私が内定をもらった企業の面接でも、サークルでの失敗と克服の話が高く評価された。点数だけでは測れない成長こそが、部活動の価値なのである。加えて、部活動を通じて得た仲間は、社会に出てからも財産になる。異なる学科の学生と出会い、価値観を広げられるのも、教室では得られにくい経験だ。だから私は、学業との両立を前提としながら、部活動を強く勧める。",
+                        "items": [
+                              {
+                                    "q": "Aさんの主な主張はどれか。",
+                                    "choices": [
+                                          "在学中は学業に専念すべきだ",
+                                          "就職は学業に関係ない",
+                                          "部活動は社会で役立たない",
+                                          "部活動を優先すべきだ"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「在学中は本分である研究や学習に専念すべき」がAさんの主張。= 在校期间应专注学业。"
+                              },
+                              {
+                                    "q": "Bさんが部活動を勧める理由はどれか。",
+                                    "choices": [
+                                          "就職には無関係だから",
+                                          "協力やリーダーシップが身につくから",
+                                          "学業より楽だから",
+                                          "単位が取りやすいから"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「チームで…協力やリーダーシップが身につく」が理由。= 能培养协作与领导力。"
+                              },
+                              {
+                                    "q": "二人の意見の共通点はどれか。",
+                                    "choices": [
+                                          "部活動が最優先だという点",
+                                          "部活動は不要だという点",
+                                          "学業も大事だという点",
+                                          "就職は学業で決まるという点"
+                                    ],
+                                    "answer": 2,
+                                    "explain": "Bさんも「学業も大事だが」と認めており、学業の重要性は共通。= 都认为学业重要。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題12",
+                        "title": "主張理解（長文）",
+                        "ds": "900字程度の文章を読み、筆者の主張を捉えて設問に答えなさい。（全1問・4設問）",
+                        "sharedPassage": "多くの企業が「失敗を恐れずに挑戦せよ」と社員に求める。しかし、失敗を許容する風土がない組織では、その言葉は空虚なスローガンに終わる。本当に創造的な成果を生むには、失敗してもそれが個人の評価に直結しない仕組みが必要だ。つまり、挑戦の結果としての失敗を、マイナスではなく「情報」として扱う組織文化である。\n\nさらに重要なのは、失敗から何を学んだかを共有する文化である。同じ失敗を繰り返さないため、そして次のアイデアの種にするために、失敗の事実を隠さず、言語化して語り継ぐことが求められる。うまくいかなかったプロセスを分析し、なぜそうなったかを冷静に記録することで、組織全体の知恵となる。例えば、ある開発チームでは、毎月「失敗大会」と名付けた会議を開き、誰かが抱えた失敗を笑い話にしながら共有している。最初は誰も話したがらなかったが、上司が自ら大きな失敗を打ち明けたことで、部下も次々と本音を語るようになった。その結果、同じミスが半減し、新しいアイデアの提案も増えたという。\n\nもちろん、無計画な失敗を奨励するわけではない。挑戦には前提としての準備と仮説があり、そこから得られた結果を吟味する姿勢が不可欠だ。失敗を「悪」ではなく「情報」として扱う組織だけが、持続的にイノベーションを起こせるのである。\n\nこうした文化は、大企業だけの話ではない。少人数のチームや個人のプロジェクトでも、十分に成り立つ。大切なのは、失敗が起きたときに誰かを責めるのではなく、そこにどんな情報が隠されているかを探る習慣をつけることだ。その習慣さえあれば、規模の大小にかかわらず、失敗は確実に次の力になる。\n\nでは、個人はどうふるまうべきか。失敗を恐れずに挑戦するには、自分の限界や未熟さを認める勇気が要る。一人の研究者の例を挙げよう。彼は十年前、重大な計算ミスでプロジェクトを遅らせた。当時は深く恥じたが、その原因を詳しく書き残し、後輩たちの教材にした。今ではその「失敗の記録」が研究室の貴重な財産になっている。失敗を隠す文化と、失敗を資産にする文化とでは、十年後の組織の強さが大きく違うだろう。失敗を歓迎するわけではないが、失敗から学ぶことを当たり前にする空気づくりこそが、強い組織の土台になる。",
+                        "items": [
+                              {
+                                    "q": "筆者が企業の「失敗を恐れずに挑戦せよ」という言葉について述べているのはどれか。",
+                                    "choices": [
+                                          "風土がなければ空虚なスローガンになる",
+                                          "失敗しても評価されるべきだ",
+                                          "常に正しい方針だ",
+                                          "挑戦より慎重さが大事だ"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「失敗を許容する風土がない組織では…空虚なスローガンに終わる」と述べる。= 没有容错氛围就成空话。"
+                              },
+                              {
+                                    "q": "失敗を「情報」として扱うために必要なことはどれか。",
+                                    "choices": [
+                                          "無計画に失敗を繰り返すこと",
+                                          "失敗から何を学んだかを共有・言語化すること",
+                                          "個人を厳しく責めること",
+                                          "失敗を隠すこと"
+                                    ],
+                                    "answer": 1,
+                                    "explain": "「失敗から何を学んだかを共有する文化」「言語化して語り継ぐ」ことが求められるとある。= 共享并语言化失败教训。"
+                              },
+                              {
+                                    "q": "筆者によると、無計画な失敗について正しいのはどれか。",
+                                    "choices": [
+                                          "結果はいつもプラスだ",
+                                          "奨励されるべきだ",
+                                          "個人の評価に直結させる",
+                                          "準備と仮説の上の挑戦が前提"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「無計画な失敗を奨励するわけではない」「前提としての準備と仮説」があることが不可欠と述べる。= 以准备和假设为前提。"
+                              },
+                              {
+                                    "q": "筆者の全体の主張として最も適当なものはどれか。",
+                                    "choices": [
+                                          "挑戦は慎重に控えるべきだ",
+                                          "完璧を目指すべきだ",
+                                          "失敗は悪であり避けるべきだ",
+                                          "失敗を情報として扱い学ぶ文化がイノベーションを生む"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "全体を通じ「失敗を情報として扱い、学ぶ文化」が持続的なイノベーションの土台だと主張。= 把失败当信息并学习才能创新。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題13",
+                        "title": "情報検索",
+                        "ds": "広告や案内などの情報素材を読み、必要な情報を抜き出して設問に答えなさい。（全1問・3設問）",
+                        "sharedPassage": "【市立文化センター 夏休み親子イベントのお知らせ】\n\n■ こども読書会\n日時：毎週土曜 10:00～11:30　対象：小学生　参加費：無料（要予約）\n内容：図書館員が選んだ本の読み聞かせと、感想を話し合う会です。\n\n■ 古文書修理体験\n日時：8月 第1・3水曜 13:30～15:00　対象：中学生以上　参加費：500円（材料費）\n内容：古い手紙や文書の補修方法を専門員が指導します。\n\n■ 夜の朗読会\n日時：8月 毎週金曜 19:00～20:00　対象：どなたでも　参加費：無料（予約不要）\n内容：落ち着いた夜の時間に、短編や詩を朗読するイベントです。\n\n■ 親子手工教室\n日時：7月～8月 第2・4土曜 14:00～16:00　対象：親子（未就学児可）　参加費：300円（要予約）\n内容：季節の素材を使って、親子で工作を楽しみます。\n\n■ 天文観察会\n日時：8月 第1土曜 20:00～21:30　対象：小学生以上　参加費：無料（要予約・望遠鏡貸出あり）\n内容：屋上から夏の星座や惑星を観察します。\n\n■ 防災体験教室\n日時：7月 第3日曜 10:00～12:00　対象：どなたでも　参加費：無料（要予約）\n内容：地震や火災を想定した体験ができます。\n\n■ 国際交流カフェ\n日時：8月 毎週水曜 18:00～19:30　対象：中学生以上　参加費：200円（飲み物付・要予約）\n内容：外国の留学生と気軽に語り合う会です。\n\n■ 工作・ものづくり教室\n日時：8月 第2・4日曜 13:00～15:00　対象：小学生　参加費：400円（要予約）\n内容：簡単な道具を使ったものづくりに挑戦します。\n\n※ すべて中央図書館2階 集会室で開催（雨天時も同室）。\n※ 予約・申込みは電話（012-345-6789）または窓口（9:00～17:00、月曜休館）で。定員になり次第締め切ります。\n※ 駐車場は台数に限りがあります。公共交通機関のご利用を推奨。\n※ お子様を連れての参加は、必ず保護者同伴でお願いします。",
+                        "items": [
+                              {
+                                    "q": "未就学の子供を連れた親が参加できる有料のイベントはどれか。",
+                                    "choices": [
+                                          "古文書修理体験",
+                                          "こども読書会",
+                                          "天文観察会",
+                                          "親子手工教室"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「親子手工教室」は対象「親子（未就学児可）」かつ「参加費300円」。未就学児を含む親子が参加でき、有料なのはこれだけ。= 亲子手工教室。"
+                              },
+                              {
+                                    "q": "予約が不要なイベントはどれか。",
+                                    "choices": [
+                                          "夜の朗読会",
+                                          "親子手工教室",
+                                          "こども読書会",
+                                          "古文書修理体験"
+                                    ],
+                                    "answer": 0,
+                                    "explain": "「夜の朗読会」は「予約不要」と明記。他は要予約。= 夜间朗读会无需预约。"
+                              },
+                              {
+                                    "q": "すべてのイベントについて正しいのはどれか。",
+                                    "choices": [
+                                          "参加費はすべて無料",
+                                          "別々の場所で開催される",
+                                          "電話のみで予約できる",
+                                          "中央図書館2階で開催される"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "「すべて中央図書館2階 集会室で開催」とある。= 全部在中央图书馆2楼举办。"
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "section": "第4回　聴解",
+            "desc": "課題理解・ポイント理解・概要理解・即時応答・統合理解。▶で音声再生（ブラウザの日本語読み上げ）。",
+            "groups": [
+                  {
+                        "no": "問題1",
+                        "title": "課題理解",
+                        "ds": "二人の会話などを聞き、何をすべきかを答えなさい。",
+                        "items": [
+                              {
+                                    "stem": "男の人と女の人が、明日の持ち物について話しています。男の人は明日何を持っていきますか。",
+                                    "choices": [
+                                          "弁当",
+                                          "資料",
+                                          "カメラ",
+                                          "傘"
+                                    ],
+                                    "answer": 1,
+                                    "script": "女：明日の研修、持ち物は？ 男：えーと、資料の印刷は済ませたけど、傾いたら直してほしいって言われたから、自分のノートパソコンも持っていこう。傘は天気予報で降らないって。女：わかった、私はお弁当作るね。",
+                                    "explain": "「資料の印刷は済ませた」「自分のノートパソコンも持っていこう」→ 資料（＋PC）を持っていく。傘は不要。= 资料。"
+                              },
+                              {
+                                    "stem": "学生が先生にレポートについて相談しています。学生はまず何をしますか。",
+                                    "choices": [
+                                          "図書館に行く",
+                                          "提出する",
+                                          "構成を直す",
+                                          "参考文献を探す"
+                                    ],
+                                    "answer": 2,
+                                    "script": "学生：先生、レポート見ていただきました。先生：うん、内容はいいけど、最初の構成が少し分かりにくいな。学生：はい。先生：まずはそこを直して、その後に参考文献をもう少し足してごらん。",
+                                    "explain": "先生は「まずはそこ（構成）を直して」と指示。参考文献追加はその後。= 修改结构。"
+                              },
+                              {
+                                    "stem": "男の人が旅の計画を話しています。男の人は何を予約しますか。",
+                                    "choices": [
+                                          "新幹線",
+                                          "レストラン",
+                                          "飛行機",
+                                          "ホテル"
+                                    ],
+                                    "answer": 3,
+                                    "script": "男：今度の旅行、飛行機と新幹線はもう取ってあるんだ。あとは着いた後の宿だけど、駅近くのあのホテル、人気で埋まりやすいから早めに予約しとかないと。食事は現地で決めればいいや。",
+                                    "explain": "「飛行機と新幹線はもう取ってある」「宿（ホテル）を早めに予約」→ ホテルを予約。= 酒店。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題2",
+                        "title": "ポイント理解",
+                        "ds": "話の中心や理由を聞き取り、答えなさい。",
+                        "items": [
+                              {
+                                    "stem": "女の人が新しい携帯について話しています。女の人が一番気に入っている点はどこですか。",
+                                    "choices": [
+                                          "電池が長持ちすること",
+                                          "カメラが綺麗なこと",
+                                          "値段が安いこと",
+                                          "軽いこと"
+                                    ],
+                                    "answer": 0,
+                                    "script": "女：新しい携帯に変えたの。値段は少し高かったんだけど、何より一日中使っても電池が減らないのが嬉しい。カメラもいいけど、やっぱりこれが一番。重さも気にならないし。",
+                                    "explain": "「何より…電池が減らないのが嬉しい」「やっぱりこれが一番」→ 电池耐用。= 电池续航。"
+                              },
+                              {
+                                    "stem": "男の人が遅刻した理由を話しています。本当の理由はどれですか。",
+                                    "choices": [
+                                          "忘れ物をしたこと",
+                                          "寝坊したこと",
+                                          "道に迷ったこと",
+                                          "電車が遅れたこと"
+                                    ],
+                                    "answer": 2,
+                                    "script": "男：ごめん、遅れて。実は電車が遅れたって言おうとしたけど、本当はスマホ見ながら歩いて道を間違えたんだ。電車は普通に来てた。",
+                                    "explain": "「本当は…道を間違えた」「電車は普通に来てた」→ 迷路（道に迷った）。= 迷路。"
+                              },
+                              {
+                                    "stem": "店長がアルバイトに指示しています。一番強く言っていることは何ですか。",
+                                    "choices": [
+                                          "笑顔で接すること",
+                                          "電話に出ること",
+                                          "レジを覚えること",
+                                          "早く動くこと"
+                                    ],
+                                    "answer": 0,
+                                    "script": "店長：急いで動くのも大事だけど、何よりお客様には笑顔で接してね。レジ操作は後で覚えればいいから。電話も他の人が出るから心配しなくていいよ。",
+                                    "explain": "「何よりお客様には笑顔で接して」→ 最重要は笑顔。= 微笑服务。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題3",
+                        "title": "概要理解",
+                        "ds": "全体の内容を聞き取り、最もよいものを選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "男の人が「朝の習慣」について話しています。話の主要内容はどれですか。",
+                                    "choices": [
+                                          "朝食は抜くべきだということ",
+                                          "朝のわずかな習慣が一日を変えるということ",
+                                          "朝寝るほうが健康だということ",
+                                          "運動は夜にすべきだということ"
+                                    ],
+                                    "answer": 1,
+                                    "script": "男：朝、起きてすぐ窓を開けて深呼吸する。たったこれだけのことだけど、一日の気分が全然違うんだ。小さな習慣が、その日の調子を決めると思う。大げさなことをする必要はないよ。",
+                                    "explain": "「たったこれだけのこと…一日の気分が違う」「小さな習慣がその日の調子を決める」→ 微小习惯改变一天。= 晨间小习惯改变一天。"
+                              },
+                              {
+                                    "stem": "女の人が「読書のすすめ」について話しています。伝えたいことはどれですか。",
+                                    "choices": [
+                                          "自分に合う一冊が世界を広げるということ",
+                                          "電子書籍が便利だということ",
+                                          "本は速く読むほうがよいということ",
+                                          "本はすべて読むべきだということ"
+                                    ],
+                                    "answer": 0,
+                                    "script": "女：何を読めばいいか分からない人へ。無理にたくさん読まなくていいの。たった一冊、自分の心に響いた本が、その後の世界の見方を変えてくれることがあるの。",
+                                    "explain": "「たった一冊、自分に響いた本が…世界の見方を変える」→ 一本合心意的书拓宽世界。= 一本契合的书拓宽世界。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題4",
+                        "title": "即時応答",
+                        "ds": "相手の発言に最も適切な応答を選びなさい。",
+                        "items": [
+                              {
+                                    "stem": "「その提案、なかなかいいね。」",
+                                    "choices": [
+                                          "ありがとう、助かる。",
+                                          "後で消すね。",
+                                          "えっ、やっぱりダメ？",
+                                          "無理です。"
+                                    ],
+                                    "answer": 0,
+                                    "script": "相手が肯定的に評価しているので、「ありがとう、助かる」が自然な受け答え。",
+                                    "explain": "褒められているので感謝の返答が適切。= 谢谢，帮大忙了。"
+                              },
+                              {
+                                    "stem": "「資料、間に合いそうですか。」",
+                                    "choices": [
+                                          "明日休みです。",
+                                          "いいえ、まだ始めてません。",
+                                          "はい、あと少しで終わります。",
+                                          "お腹すきました。"
+                                    ],
+                                    "answer": 2,
+                                    "script": "進捗を聞かれているので、状況を答える「あと少しで終わります」が適切。",
+                                    "explain": "「間に合いそうか」への具体的な返答。= 还差一点就完成了。"
+                              },
+                              {
+                                    "stem": "「ちょっと手伝ってもらえませんか。」",
+                                    "choices": [
+                                          "今忙しいんですが。",
+                                          "もう帰りました。",
+                                          "自分でやって。",
+                                          "天気ですね。"
+                                    ],
+                                    "answer": 0,
+                                    "script": "依頼への返答。断る場合でも理由を添える「今忙しいんですが」が自然。",
+                                    "explain": "「手伝ってもらえませんか」への応答。= 现在有点忙（委婉拒绝）。"
+                              }
+                        ]
+                  },
+                  {
+                        "no": "問題5",
+                        "title": "統合理解",
+                        "ds": "二人の会話全体を聞き、設問に答えなさい。",
+                        "items": [
+                              {
+                                    "stem": "男の人と女の人が休日の過ごし方について話しています。二人が一緒にすることにしたのは何ですか。",
+                                    "choices": [
+                                          "映画を見に行く",
+                                          "買い物に行く",
+                                          "家で料理する",
+                                          "山に登る"
+                                    ],
+                                    "answer": 0,
+                                    "script": "男：今度の休み、山に登らない？ 女：私、運動はちょっと…。男：じゃあ映画は？ 新作やってるよ。女：それならいいね、一緒に行こう。買い物はまた今度。",
+                                    "explain": "山は女が嫌がり、映画を「一緒に行こう」と合意。買い物はまた今度。= 去看电影。"
+                              },
+                              {
+                                    "stem": "二人が話した結果、次にする行動はどれですか。",
+                                    "choices": [
+                                          "買い物に出かける",
+                                          "山の準備をする",
+                                          "家で料理をする",
+                                          "映画のチケットを予約する"
+                                    ],
+                                    "answer": 3,
+                                    "explain": "映画に行くと決まったので、次はチケット予約などの手配。= 预约电影票。"
+                              }
+                        ]
+                  }
+            ]
+      }
+];
+/* ネストした groups をすべて展開して item を集める */
+function flattenItems(sec){
+  const out=[];
+  const walk=(g)=>{
+    if(g.groups){ g.groups.forEach(walk); return; }
+    (g.items||[]).forEach(it=> out.push({it, g}));
+  };
+  (sec.groups||[]).forEach(walk);
+  return out;
+}
+
+const state={done:0, correct:0};
+let QID=0;                       // グローバル問題番号
+const itemMap={};                 // QID -> item
+function esc(s){ return (s==null?"":String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function nl2br(s){ return esc(s).replace(/\n/g,"<br>"); }
+
+function renderStem(item){
+  if(item.type==="insert"){
+    let html='<div class="stem">';
+    const arr=item.stem;
+    html+=esc(arr[0]);
+    for(let i=1;i<arr.length;i++){
+      html+='<span class="gap">'+['①','②','③','④'][i-1]+'</span>'+esc(arr[i]);
+    }
+    html+='</div>';
+    html+='<div class="insertword">次の言葉を入れる場所：<b>'+esc(item.word)+'</b></div>';
+    return html;
+  }
+  let qt=item.stem!=null?item.stem:(item.q!=null?item.q:"");
+  if(item.target && qt){
+    const safe=esc(qt);
+    qt=safe.replace(esc(item.target),'<span class="u">'+esc(item.target)+'</span>');
+    return '<div class="stem">'+qt+'</div>';
+  }
+  return '<div class="stem">'+nl2br(qt)+'</div>';
+}
+
+function renderItem(item, g){
+  const qid='Q'+(++QID);
+  itemMap[qid]=item;
+  let html='<div class="qcard" id="card-'+qid+'">';
+  html+='<div class="qno">'+qid+'</div>';
+  if(g.sharedPassage) html+='<div class="passage">'+nl2br(g.sharedPassage)+'</div>';
+  html+=renderStem(item);
+  if(item.script){
+    html+='<div class="lp"><button class="play" onclick="playAudio(\''+qid+'\')">▶ 聞く</button>'+
+          '<button class="script" onclick="toggleScript(\''+qid+'\')">脚本を見る</button></div>';
+    html+='<div class="scriptbox" id="sc-'+qid+'">'+nl2br(item.script)+'</div>';
+  }
+  html+='<div class="opts">';
+  item.choices.forEach((c,i)=>{
+    html+='<button class="opt" data-i="'+i+'" onclick="choose(\''+qid+'\','+i+',this)">'+esc(c)+'</button>';
+  });
+  html+='</div>';
+  html+='<div class="feedback" id="fb-'+qid+'"></div>';
+  html+='</div>';
+  return html;
+}
+
+function build(){
+  const main=document.getElementById('main');
+  const nav=document.getElementById('nav');
+  let html=''; let navHtml='';
+  GROUPS.forEach((sec,si)=>{
+    navHtml+='<button onclick="scrollToSec('+si+')">'+esc(sec.section.split('　')[0])+'</button>';
+    html+='<div class="section-h" id="sec-'+si+'"><h2>'+esc(sec.section)+'</h2><p>'+esc(sec.desc)+'</p></div>';
+    sec.groups.forEach(g=>{
+      if(g.groups){
+        html+='<div class="group-h">'+esc(g.no)+' '+esc(g.title)+' — '+esc(g.ds||'')+'</div>';
+        g.groups.forEach(sub=>{
+          html+='<div class="group-h" style="color:var(--muted);font-weight:400">'+esc(sub.no)+' '+esc(sub.title)+'</div>';
+          (sub.items||[]).forEach(it=> html+=renderItem(it, sub));
+        });
+      } else {
+        html+='<div class="group-h">'+esc(g.no)+' '+esc(g.title)+' — '+esc(g.ds||'')+'</div>';
+        (g.items||[]).forEach(it=> html+=renderItem(it, g));
+      }
+    });
+  });
+  main.innerHTML=html;
+  nav.innerHTML=navHtml;
+  document.getElementById('total').textContent=Object.keys(itemMap).length;
+  updateScore();
+}
+
+function choose(qid,i,el){
+  const card=document.getElementById('card-'+qid);
+  if(card.dataset.done==='1') return;
+  const item=itemMap[qid];
+  const opts=card.querySelectorAll('button.opt');
+  card.dataset.done='1';
+  const fb=document.getElementById('fb-'+qid);
+  if(i===item.answer){
+    el.classList.add('correct');
+    fb.className='feedback ok';
+    fb.innerHTML='<span class="ans">正解！</span><span class="ex">'+nl2br(item.explain)+'</span>';
+    state.correct++;
+  } else {
+    el.classList.add('wrong');
+    opts[item.answer].classList.add('correct');
+    fb.className='feedback ng';
+    fb.innerHTML='<span class="ans">正解は：'+esc(item.choices[item.answer])+'</span><span class="ex">'+nl2br(item.explain)+'</span>';
+  }
+  state.done++;
+  updateScore();
+}
+
+function updateScore(){
+  document.getElementById('done').textContent=state.done;
+  document.getElementById('correct').textContent=state.correct;
+  const total=Object.keys(itemMap).length;
+  const rate= state.done? Math.round(state.correct/state.done*100):0;
+  document.getElementById('rate').textContent=rate+'%';
+}
+
+/* ===== タイマー ===== */
+let timer={start:0,elapsed:0,running:false,id:null};
+function fmtTime(ms){ const s=Math.floor(ms/1000); const m=Math.floor(s/60); const ss=s%60; return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss; }
+function tickTimer(){ if(!timer.running) return; const el=document.getElementById('timer'); if(el) el.textContent=fmtTime(timer.elapsed+(Date.now()-timer.start)); }
+function startTimer(){ timer.start=Date.now(); timer.elapsed=0; timer.running=true; const b=document.getElementById('timerBtn'); if(b) b.textContent='一時停止'; if(timer.id) clearInterval(timer.id); timer.id=setInterval(tickTimer,1000); tickTimer(); }
+function toggleTimer(){ if(timer.running){ timer.elapsed+=Date.now()-timer.start; timer.running=false; if(timer.id) clearInterval(timer.id); const b=document.getElementById('timerBtn'); if(b) b.textContent='再開'; } else { timer.start=Date.now(); timer.running=true; const b=document.getElementById('timerBtn'); if(b) b.textContent='一時停止'; if(timer.id) clearInterval(timer.id); timer.id=setInterval(tickTimer,1000); tickTimer(); } }
+
+function resetAll(){
+  for(const qid in itemMap){
+    const card=document.getElementById('card-'+qid);
+    card.dataset.done='';
+    card.querySelectorAll('button.opt').forEach(b=>b.classList.remove('correct','wrong'));
+    const fb=document.getElementById('fb-'+qid);
+    fb.className='feedback'; fb.innerHTML='';
+    const sc=document.getElementById('sc-'+qid);
+    if(sc) sc.className='scriptbox';
+  }
+  state.done=0; state.correct=0; updateScore();
+  startTimer();
+}
+
+function playAudio(qid){
+  const item=itemMap[qid];
+  if(!item||!item.script) return;
+  try{
+    const ss=window.speechSynthesis;
+    if(ss){ ss.cancel(); const u=new SpeechSynthesisUtterance(item.script); u.lang='ja-JP'; u.rate=0.95; ss.speak(u); }
+  }catch(e){ alert('このブラウザでは音声再生が使えません。脚本をご確認ください。'); }
+}
+function toggleScript(qid){
+  const sc=document.getElementById('sc-'+qid);
+  if(sc) sc.classList.toggle('show');
+}
+function scrollToSec(i){ document.getElementById('sec-'+i).scrollIntoView({behavior:'smooth'}); }
+
+build();
+startTimer();
+</script>
+</body>
+</html>
